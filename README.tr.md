@@ -6,6 +6,12 @@
 
 "Toplantı 14:00'te başlıyor ama ne zaman biteceği belli değil" gibi durumlarda etkinlik tam 15:00'te bitiyormuş gibi görünmez; alt kısmı yavaşça saydamlaşır. Solma **gün** ve **hafta** görünümünde çizilir; **ay** ve **program** görünümünde saat yazısına işaret eklenir (`~14:00` civarı, `14:00+` veya sonrası, `≤14:00` veya öncesi).
 
+<p align="center">
+  <img src="docs/images/calendar-event.png" alt="Hafta görünümünde 14:30'dan 18:30 civarına kadar süren Team Meeting etkinliği; alt kısmı çizgilerle soluyor" width="267">
+</p>
+
+*Ekran görüntüleri eklentinin İngilizce arayüzünden.*
+
 **Diller:** English, Türkçe, Deutsch, Français, Español, Português (Brasil), 日本語, Azərbaycan dili. Eklenti Google Takvim'in dilini kullanır; ayarlardan başka bir dil de seçebilirsin.
 
 ## Kurulum
@@ -34,7 +40,11 @@ Bu yolla kurulan eklentiler kendiliğinden güncellenmez. Yeni sürümlerden hab
 
 ## Kullanım
 
-### Başlıkla işaretleme (en kolay yol)
+### Hızlı oluşturma penceresinden (en kolay yol)
+
+Boş bir saate tıkla; başlık alanının altında iki düğme çıkar: **~ Başlangıç belirsiz** ve **Bitiş belirsiz ~**. Önce başlığı yaz, sonra düğmeye bas (bir daha basınca kalkar). Yön ve hata payı için **Diğer seçenekler**'e geç.
+
+### Başlıkla işaretleme
 
 Etkinliğin başlığına `~` koy:
 
@@ -45,10 +55,6 @@ Etkinliğin başlığına `~` koy:
 | `~ Toplantı ~` | İkisi de belirsiz |
 
 İşaret başlığın içinde durduğu için telefondaki Google Takvim'de de görünür. Bilgisayarda eklenti solmayı çizer ve istersen `~` işaretini gizler.
-
-### Hızlı oluşturma penceresinden
-
-Boş bir saate tıkla; başlık alanının altında iki düğme çıkar: **~ Başlangıç belirsiz** ve **Bitiş belirsiz ~**. Önce başlığı yaz, sonra düğmeye bas (bir daha basınca kalkar). Yön ve hata payı için **Diğer seçenekler**'e geç.
 
 ### Ayrıntılı girmek (önerilen yol)
 
@@ -62,11 +68,17 @@ Boş bir saate tıkla; başlık alanının altında iki düğme çıkar: **~ Ba�
 4. Eklenti başlığa `~`, açıklamaya `⏳ …` satırını kendisi yazar (telefonda bu satırı görürsün).
 5. **Kaydet**'e bas. **İptal** dersen hiçbir şey kaydedilmez.
 
+![Belirsiz saat paneli: Başlangıç kesin, Bitiş civarı, özel hata payı 40 dk. Önizleme: 14:30 - ~18:30, bitişte 40 dk solma](docs/images/edit-panel.png)
+
 Tekrarlayan bir etkinlikte (ör. ders) ayar serinin bütün tekrarlarına uygulanır.
 
 ### Ayarlar
 
 Chrome araç çubuğundaki (yapboz menüsü) Fuzzy Times simgesine tıkla. Dili, solma görünümünü (saydamlaşma, çizgili, kesik kenar, saydamlaşma + çizgili), solmalar çakışınca ne olacağını, otomatik solma uzunluğunu ve işaretleri seçebilir; kayıtlı etkinlik ayarlarını yedekleyip temizleyebilirsin. Değişiklikler otomatik kaydedilir.
+
+![Dört solma görünümü: saydamlaşma, çizgili, kesik kenar, saydamlaşma + çizgili](docs/images/fade-styles.png)
+
+![Solmalar çakışınca: renkler karışsın, ışık gibi karışsın, karışmasın (üstteki örter)](docs/images/overlap-blend.png)
 
 ## Gizlilik
 

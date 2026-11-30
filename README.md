@@ -6,6 +6,10 @@ A Chrome extension for **Google Calendar on the web** that shows events whose st
 
 "The meeting starts at 2 pm, but who knows when it ends" — with Fuzzy Times the bottom of that event slowly fades out instead of pretending it ends at exactly 3 pm. The fade is drawn in the **day** and **week** views; in the **month** and **schedule** views a marker is added to the time instead (`~14:00` around, `14:00+` or later, `≤14:00` or earlier).
 
+<p align="center">
+  <img src="docs/images/calendar-event.png" alt="A Team Meeting event from 14:30 to around 18:30 in the week view; its bottom fades out with stripes" width="267">
+</p>
+
 **Languages:** English, Türkçe, Deutsch, Français, Español, Português (Brasil), 日本語, Azərbaycan dili. The extension follows the language of your Google Calendar; you can also pick one in the settings.
 
 ## Install
@@ -34,21 +38,21 @@ Extensions installed this way don't update by themselves. To hear about new vers
 
 ## Use
 
-### Mark it in the title (easiest)
+### From the quick create popup (easiest)
+
+Click an empty slot; under the title field you get two buttons: **~ Start uncertain** and **End uncertain ~**. Type the title first, then press a button (press again to remove it). For direction and margin, open **More options**.
+
+### Mark it in the title
 
 Put a `~` in the event title:
 
-| Title | Meaning |
-|---|---|
-| `Meeting ~` | End time uncertain (the bottom fades) |
-| `~ Meeting` | Start time uncertain (the top fades) |
-| `~ Meeting ~` | Both uncertain |
+| Title         | Meaning                               |
+| ------------- | ------------------------------------- |
+| `Meeting ~`   | End time uncertain (the bottom fades) |
+| `~ Meeting`   | Start time uncertain (the top fades)  |
+| `~ Meeting ~` | Both uncertain                        |
 
 The `~` is part of the title, so you also see it in the Google Calendar app on your phone. On the computer the extension draws the fade and can hide the `~`.
-
-### From the quick create popup
-
-Click an empty slot; under the title field you get two buttons: **~ Start uncertain** and **End uncertain ~**. Type the title first, then press a button (press again to remove it). For direction and margin, open **More options**.
 
 ### Set the details (recommended)
 
@@ -62,11 +66,17 @@ Click an empty slot; under the title field you get two buttons: **~ Start uncert
 4. The extension writes the `~` into the title and a `⏳ …` line into the description (you can read it on your phone).
 5. Click **Save**. Nothing is stored if you click **Cancel**.
 
+![The Approximate time panel: Start exact, End around, custom margin 40 min. Preview: 14:30 - ~18:30, end fade 40 min](docs/images/edit-panel.png)
+
 On a recurring event (a weekly class, say) the setting applies to the whole series.
 
 ### Settings
 
 Click the Fuzzy Times icon in Chrome's toolbar (puzzle-piece menu). You can choose the language, the fade style (fade, stripes, dashed edge, fade + stripes), what happens when fades overlap, the automatic fade length, the markers, and back up or clean up your saved event settings. Changes are saved automatically.
+
+![The four fade styles: Fade, Stripes, Dashed edge, Fade + stripes](docs/images/fade-styles.png)
+
+![When fades overlap: Blend colors, Blend like light, Don't blend (top one covers)](docs/images/overlap-blend.png)
 
 ## Privacy
 
