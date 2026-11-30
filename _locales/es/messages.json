@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Fuzzy Times: horas aproximadas de eventos"
+  },
+  "extDesc": {
+    "message": "Muestra con un degradado, en Google Calendar, los eventos cuyo inicio o fin es incierto."
+  },
+  "actionTitle": {
+    "message": "Ajustes de Fuzzy Times"
+  }
+}

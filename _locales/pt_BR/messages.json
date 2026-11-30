@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Fuzzy Times: horários aproximados de eventos"
+  },
+  "extDesc": {
+    "message": "Mostra esmaecidos, no Google Agenda, os eventos cujo início ou fim é incerto."
+  },
+  "actionTitle": {
+    "message": "Configurações do Fuzzy Times"
+  }
+}

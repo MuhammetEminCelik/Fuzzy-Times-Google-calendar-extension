@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optTitle">Fuzzy Times settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <img src="../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Fuzzy Times</h1>
+        <p class="sub" data-i18n="optSub"></p>
+      </div>
+    </header>
+
+    <section class="card banner" id="health" hidden>
+      <h2 data-i18n="healthTitle"></h2>
+      <p id="healthText"></p>
+      <a id="healthLink" target="_blank" rel="noopener" hidden data-i18n="healthReport"></a>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="secGeneral"></h2>
+      <label class="row switch-row">
+        <span>
+          <strong data-i18n="enabled"></strong>
+          <small data-i18n="enabledHint"></small>
+        </span>
+        <input type="checkbox" id="enabled" class="switch">
+      </label>
+      <div class="grid2">
+        <label class="field">
+          <span data-i18n="language"></span>
+          <select id="lang"></select>
+          <small data-i18n="languageHint"></small>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="secStyle"></h2>
+      <div class="styles" role="radiogroup" data-i18n-aria="secStyle">
+        <label class="style-card">
+          <input type="radio" name="style" value="fade">
+          <span class="preview pv-fade"></span>
+          <span class="style-name" data-i18n="styleFade"></span>
+        </label>
+        <label class="style-card">
+          <input type="radio" name="style" value="stripes">
+          <span class="preview pv-stripes"></span>
+          <span class="style-name" data-i18n="styleStripes"></span>
+        </label>
+        <label class="style-card">
+          <input type="radio" name="style" value="dashed">
+          <span class="preview pv-dashed"></span>
+          <span class="style-name" data-i18n="styleDashed"></span>
+        </label>
+        <label class="style-card">
+          <input type="radio" name="style" value="fadeStripes">
+          <span class="preview pv-fadeStripes"></span>
+          <span class="style-name" data-i18n="styleFadeStripes"></span>
+        </label>
+      </div>
+      <label class="row">
+        <input type="checkbox" id="showMarks">
+        <span>
+          <strong data-i18n="showMarks"></strong>
+          <small data-i18n="showMarksHint"></small>
+        </span>
+      </label>
+      <div class="grid2">
+        <label class="field">
+          <span data-i18n="overlap"></span>
+          <select id="overlap">
+            <option value="mix" data-i18n="overlapMix"></option>
+            <option value="light" data-i18n="overlapLight"></option>
+            <option value="off" data-i18n="overlapOff"></option>
+            <option value="interlock" data-i18n="overlapInterlock" hidden></option>
+          </select>
+          <small id="overlapNote" hidden data-i18n="overlapNote"></small>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="secLength"></h2>
+      <p class="hint" data-i18n="lengthHint"></p>
+      <div class="grid3">
+        <label class="field">
+          <span data-i18n="ratio"></span>
+          <input type="number" id="autoRatio" min="5" max="100" step="5">
+        </label>
+        <label class="field">
+          <span data-i18n="minBound"></span>
+          <input type="number" id="autoMin" min="5" max="240" step="5">
+        </label>
+        <label class="field">
+          <span data-i18n="maxBound"></span>
+          <input type="number" id="autoMax" min="5" max="240" step="5">
+        </label>
+      </div>
+      <p class="error" id="lenError" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="secMarkers"></h2>
+      <p class="hint" id="ruleHint"></p>
+      <label class="row">
+        <input type="checkbox" id="titleMarker">
+        <span>
+          <strong data-i18n="titleMarker"></strong>
+          <small data-i18n="titleMarkerHint"></small>
+        </span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="hideTitleMarker">
+        <span>
+          <strong data-i18n="hideTitleMarker"></strong>
+          <small data-i18n="hideTitleMarkerHint"></small>
+        </span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="descLine">
+        <span>
+          <strong data-i18n="descLine"></strong>
+          <small data-i18n="descLineHint"></small>
+        </span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="secDefaults"></h2>
+      <p class="hint" data-i18n="defaultsHint"></p>
+      <div class="grid2">
+        <label class="field">
+          <span data-i18n="start"></span>
+          <select id="defaultStartMode">
+            <option value="around" data-i18n="modeAround"></option>
+            <option value="after" data-i18n="modeAfter"></option>
+            <option value="before" data-i18n="modeBefore"></option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="end"></span>
+          <select id="defaultEndMode">
+            <option value="around" data-i18n="modeAround"></option>
+            <option value="after" data-i18n="modeAfter"></option>
+            <option value="before" data-i18n="modeBefore"></option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="secData"></h2>
+      <p class="hint" data-i18n="dataHint"></p>
+      <dl class="stats">
+        <div><dt data-i18n="statCount"></dt><dd id="statCount">–</dd></div>
+        <div><dt data-i18n="statBytes"></dt><dd id="statBytes">–</dd></div>
+      </dl>
+      <div class="buttons">
+        <button type="button" id="btnExport" data-i18n="exportBtn"></button>
+        <button type="button" id="btnImport" data-i18n="importBtn"></button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button type="button" id="btnCleanup" class="danger" data-i18n="cleanupBtn"></button>
+      </div>
+      <p class="hint small" data-i18n="cleanupHint"></p>
+      <div class="buttons">
+        <button type="button" id="btnWipe" class="danger" data-i18n="wipeBtn"></button>
+      </div>
+      <p class="hint small" data-i18n="wipeHint"></p>
+    </section>
+
+    <footer class="foot">
+      <button type="button" id="btnReset" class="ghost" data-i18n="resetBtn"></button>
+      <span class="small muted" data-i18n="autosave"></span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../src/i18n.js"></script>
+  <script src="../src/core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

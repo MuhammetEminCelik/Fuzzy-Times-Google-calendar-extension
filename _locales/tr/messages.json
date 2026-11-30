@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Fuzzy Times: Belirsiz Etkinlik Saatleri"
+  },
+  "extDesc": {
+    "message": "Google Takvim'de başlangıcı veya bitişi belirsiz etkinlikleri solarak gösterir."
+  },
+  "actionTitle": {
+    "message": "Fuzzy Times ayarları"
+  }
+}

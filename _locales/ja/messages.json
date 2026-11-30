@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Fuzzy Times：おおよその予定時刻"
+  },
+  "extDesc": {
+    "message": "開始・終了時刻がはっきりしない予定を、Google カレンダー上でフェード表示します。"
+  },
+  "actionTitle": {
+    "message": "Fuzzy Times の設定"
+  }
+}

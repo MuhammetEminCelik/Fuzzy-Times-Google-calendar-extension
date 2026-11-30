@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fuzzy Times test page</title>
+<link rel="stylesheet" href="../src/content.css">
+<style>
+  body { background: #131314; color: #e3e3e3; font: 13px Roboto, Arial, sans-serif; margin: 16px; }
+  body.light { background: #fff; color: #1f1f1f; }
+  .cols { display: flex; gap: 24px; align-items: flex-start; }
+  .grid { position: relative; width: 260px; height: 960px; border-left: 1px solid #444; background-image: repeating-linear-gradient(to bottom, #333 0 1px, transparent 1px 40px); }
+  .light .grid { background-image: repeating-linear-gradient(to bottom, #ddd 0 1px, transparent 1px 40px); }
+  .col { position: relative; height: 100%; }
+  [data-eventchip].g { position: absolute; border-radius: 6px; box-sizing: border-box; border: 1px solid; color: #000; padding: 2px 6px; font-size: 12px; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hour { position: absolute; left: -40px; font-size: 10px; color: #888; }
+  #results { white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; max-width: 520px; }
+  .pass { color: #81c995; } .fail { color: #f28b82; }
+  .month [data-eventchip] { display: block; margin: 2px 0; }
+  h2 { font-size: 14px; }
+</style>
+</head>
+<body>
+<h2>Fuzzy Times test page <button id="theme">theme</button> <select id="style"><option>fade</option><option>stripes</option><option>dashed</option><option>fadeStripes</option></select></h2>
+<div class="cols">
+  <div class="grid" style="margin-left:40px"><div class="col" id="day"></div></div>
+  <div class="grid" style="margin-left:40px"><div class="col" id="day2"></div></div>
+  <div class="grid" style="margin-left:40px"><div class="col" id="day3"></div></div>
+  <div>
+    <div class="month" id="month"></div>
+    <div id="results"></div>
+  </div>
+</div>
+<script src="../src/i18n.js"></script>
+<script src="../src/core.js"></script>
+<script src="../src/store.js"></script>
+<script>
+  // Fake events: [title, start, end, color, left%, width%]
+  var EVENTS = [
+    ['Normal etkinlik', '10am', '11am', [124,124,124], 0, 100],
+    ['Bitiş belirsiz ~', '12pm', '1pm', [124,124,124], 5, 80.75],
+    ['Çakışan ~', '12:30pm', '1:30pm', [75,153,210], 52.5, 47.5],
+    ['~ Başlangıç belirsiz', '2:30pm', '3:30pm', [124,124,124], 0, 100],
+    ['~ İkisi de belirsiz ~', '5pm', '7pm', [246,191,38], 0, 100],
+    ['Kısa ~', '8pm', '8:30pm', [124,124,124], 0, 100],
+    ['Kayıtlı (öncesi)', '9pm', '10pm', [3,155,229], 0, 100]
+  ];
+  function mins(t) { return TFCore.parseRange(t + ' - ' + t).start; }
+  var day = document.getElementById('day'), month = document.getElementById('month');
+  for (var h = 0; h < 24; h++) { var d = document.createElement('div'); d.className = 'hour'; d.style.top = (h*40-6)+'px'; d.textContent = h; day.appendChild(d); }
+  EVENTS.forEach(function (ev, i) {
+    var s = mins(ev[1]), e = mins(ev[2]);
+    var id = btoa('testev' + i + ' testcal@g');
+    var chip = document.createElement('div');
+    chip.className = 'g';
+    chip.setAttribute('data-eventchip', '');
+    chip.setAttribute('data-eventid', id);
+    chip.setAttribute('role', 'button');
+    var rgb = 'rgb(' + ev[3].join(', ') + ')';
+    chip.setAttribute('style', 'top: ' + (s/60*40 - 1) + 'px; height: ' + ((e-s)/60*40 - 2) + 'px; left: calc(' + ev[4] + '% + 0px); width: calc(' + ev[5] + '% - 0px); z-index: ' + (5+i) + '; background-color: ' + rgb + '; border-color: ' + rgb + ';');
+    var short = ev[1].replace(/(am|pm)$/, '') === ev[1] ? ev[1] : ev[1];
+    chip.innerHTML = '<div class="sr">' + ev[1] + ' ile ' + ev[2] + ' arası, ' + ev[0] + ', Takvim: Test, Yer bilgisi yok, 26 Kasım 2026</div>' +
+      '<div aria-hidden="true"><div><div style="max-height:15px"><span><span>' + ev[0] + '</span></span></div><div>' + ev[1] + ' - ' + ev[2] + '</div></div></div>';
+    day.appendChild(chip);
+    // month view chip
+    var m = document.createElement('div');
+    m.setAttribute('data-eventchip', ''); m.setAttribute('data-eventid', id);
+    m.innerHTML = '<div role="button"><span aria-hidden="true"><span>' + ev[1] + '</span> <span>' + ev[0] + '</span></span><span class="sr">' + ev[1] + ' ile ' + ev[2] + ' arası, ' + ev[0] + ', Takvim: Test, 26 Kasım 2026</span></div>';
+    month.appendChild(m);
+  });
+  // Second column: an overlap seen on a real calendar (green's end tail runs into blue's start)
+  var EVENTS2 = [
+    ['lkndalkmw', '5pm', '6:45pm', [51,182,121], 100, { s: { mode: 'around', m: null }, e: { mode: 'around', m: 60 } }],
+    ['awda', '6:45pm', '8:45pm', [3,155,229], 101, { s: { mode: 'before', m: 45 }, e: null }],
+    ['Normal (çakışan)', '9pm', '10pm', [124,124,124], 102, null],
+    ['Üstteki kuyruk ~', '8pm', '9pm', [246,191,38], 103, { s: null, e: { mode: 'after', m: 60 } }],
+    // Two fading tails meet mid-fade (fadeStripes junction flare regression): the junction must keep fading, not flare
+    ['Kuyruk A ~', '9am', '10am', [51,182,121], 104, { s: null, e: { mode: 'around', m: 60 } }],
+    ['~ Kuyruk B', '10:15am', '11:30am', [3,155,229], 105, { s: { mode: 'around', m: 60 }, e: null }]
+  ];
+  var day2 = document.getElementById('day2');
+  EVENTS2.forEach(function (ev, i) {
+    var s = mins(ev[1]), e = mins(ev[2]);
+    var id = btoa('test2ev' + i + ' testcal@g');
+    var chip = document.createElement('div');
+    chip.className = 'g';
+    chip.setAttribute('data-eventchip', ''); chip.setAttribute('data-eventid', id); chip.setAttribute('role', 'button');
+    var rgb = 'rgb(' + ev[3].join(', ') + ')';
+    chip.setAttribute('style', 'top: ' + (s/60*40 - 1) + 'px; height: ' + ((e-s)/60*40 - 2) + 'px; left: calc(0% + 0px); width: calc(100% - 0px); z-index: ' + (5+i) + '; background-color: ' + rgb + '; border-color: ' + rgb + ';');
+    chip.innerHTML = '<div class="sr">' + ev[1] + ' ile ' + ev[2] + ' arası, ' + ev[0] + ', Takvim: Test, Yer bilgisi yok, 26 Kasım 2026</div>' +
+      '<div aria-hidden="true"><div><div style="max-height:15px"><span><span>' + ev[0] + '</span></span></div><div>' + ev[1] + ' - ' + ev[2] + '</div></div></div>';
+    day2.appendChild(chip);
+    if (ev[5]) localStorage.setItem('tf_ev:test2ev' + i + '|testcal@g', JSON.stringify({ s: ev[5].s, e: ev[5].e, t: Date.now() }));
+  });
+  // An event that crosses midnight (10:30pm-1am): Google draws one block per day column, both with the full text.
+  // Each block must show only its own part (regression: both parts were drawn with the full length).
+  [['day', 22.5, 24], ['day2', 0, 1]].forEach(function (p) {
+    var chip = document.createElement('div');
+    chip.className = 'g tf-midnight';
+    chip.setAttribute('data-eventchip', ''); chip.setAttribute('data-eventid', btoa('testmid testcal@g')); chip.setAttribute('role', 'button');
+    chip.setAttribute('style', 'top: ' + (p[1]*40 - 1) + 'px; height: ' + ((p[2]-p[1])*40 - 2) + 'px; left: 0; width: 100%; z-index: 20; background-color: rgb(213, 0, 0); border-color: rgb(213, 0, 0);');
+    chip.innerHTML = '<div class="sr">26 Kasım 2026 saat 10:30pm ile 27 Kasım 2026 saat 1am arası, Gece yarısı ~, Takvim: Test, Yer bilgisi yok,</div>' +
+      '<div aria-hidden="true"><div><div style="max-height:15px"><span><span>Gece yarısı ~</span></span></div><div>10:30pm - 1am</div></div></div>';
+    document.getElementById(p[0]).appendChild(chip);
+  });
+  localStorage.setItem('tf_ev:testmid|testcal@g', JSON.stringify({ s: { mode: 'around', m: 60 }, e: { mode: 'around', m: 60 }, t: Date.now() }));
+  // Stored data: event 7 ends "or earlier" 30 min, exact start
+  localStorage.setItem('tf_ev:testev6|testcal@g', JSON.stringify({ s: null, e: { mode: 'before', m: 30 }, t: Date.now() }));
+  // Third column: summary text the parser can't read (unknown layout) -> the time comes from the block position
+  var day3 = document.getElementById('day3');
+  [['位置から ~', '9am', '10:30am', [142,36,170]], ['~ 位置 ~', '1pm', '3pm', [11,128,67]]].forEach(function (ev, i) {
+    var s = mins(ev[1]), e = mins(ev[2]);
+    var chip = document.createElement('div');
+    chip.className = 'g';
+    chip.setAttribute('data-eventchip', ''); chip.setAttribute('data-eventid', btoa('test3ev' + i + ' testcal@g'));
+    var rgb = 'rgb(' + ev[3].join(', ') + ')';
+    chip.setAttribute('style', 'top: ' + (s/60*40 - 1) + 'px; height: ' + ((e-s)/60*40 - 2) + 'px; left: 0; width: 100%; z-index: 5; background-color: ' + rgb + '; border-color: ' + rgb + ';');
+    chip.innerHTML = '<div class="sr">' + ev[0] + '、テスト、2026年11月26日</div><div aria-hidden="true"><span>' + ev[0] + '</span></div>';
+    day3.appendChild(chip);
+  });
+  document.getElementById('theme').onclick = function () { document.body.classList.toggle('light'); TFContent.scan(); };
+  document.getElementById('style').onchange = function (e) {
+    var s = JSON.parse(localStorage.getItem('tf_settings') || '{}'); s.style = e.target.value;
+    TFStore.set('tf_settings', s);
+  };
+</script>
+<script src="../src/content.js"></script>
+<script src="core.test.js"></script>
+</body>
+</html>

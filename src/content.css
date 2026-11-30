@@ -1,0 +1,103 @@
+/* Fuzzy Times - styles added to the Calendar page */
+
+/* Remove the block's own color only while our layer is really there
+   (when Google redraws the block the layer is gone and the block keeps its color) */
+[data-eventchip].tf-fz:has(> .tf-layer) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  overflow: visible !important;
+}
+
+.tf-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+.tf-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  border: 2px dashed;
+  pointer-events: none;
+}
+.tf-zone-s { border-bottom: none; border-radius: 6px 6px 0 0; }
+.tf-zone-e { border-top: none; border-radius: 0 0 6px 6px; }
+
+/* Keep text readable on a faded background: the text color does NOT change (white text looked out of place),
+   only a soft glow in the block's own color is put behind the letters */
+[data-eventchip].tf-fz.tf-weak-text * {
+  text-shadow: 0 0 2px var(--tf-c, transparent), 0 0 4px var(--tf-c, transparent), 0 0 7px var(--tf-c, transparent);
+}
+
+/* Dashed line and overlap blending (below the text) */
+.tf-extras {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+.tf-blend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.tf-mark {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 0;
+  border-top: 2px dashed;
+  pointer-events: none;
+}
+
+/* ---------- Section on the edit page ---------- */
+.tf-editor {
+  margin: 12px 0 8px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font: 14px/1.4 "Google Sans", Roboto, Arial, sans-serif;
+  background: rgba(168, 199, 250, 0.08);
+  border: 1px solid rgba(168, 199, 250, 0.25);
+  color: inherit;
+  max-width: 520px;
+}
+.tf-editor h3 { margin: 0 0 8px 0; font-size: 14px; font-weight: 500; }
+.tf-editor .tf-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+.tf-editor .tf-row > span { min-width: 76px; }
+.tf-editor select, .tf-editor input[type=number] {
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(127, 127, 127, 0.6);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: inherit;
+}
+.tf-editor select option { background: #1e1f20; color: #e3e3e3; }
+.tf-editor input[type=number] { width: 64px; }
+.tf-editor .tf-hint { opacity: 0.7; font-size: 12px; margin-top: 6px; }
+.tf-editor .tf-preview { font-family: inherit; opacity: 0.85; font-size: 12px; }
+/* ---------- Buttons in the quick create popup ---------- */
+.tf-quick { display: flex; gap: 6px; margin: 6px 0 2px 0; flex-wrap: wrap; }
+.tf-quick button {
+  font: 12px/1.2 "Google Sans", Roboto, Arial, sans-serif;
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(127, 127, 127, 0.6);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.tf-quick button[aria-pressed="true"] {
+  background: rgba(168, 199, 250, 0.22);
+  border-color: rgba(168, 199, 250, 0.9);
+}
+@media (prefers-color-scheme: light) {
+  .tf-editor select option { background: #fff; color: #1f1f1f; }
+}

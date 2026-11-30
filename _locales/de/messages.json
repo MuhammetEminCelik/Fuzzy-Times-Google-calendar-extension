@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Fuzzy Times: Ungefähre Terminzeiten"
+  },
+  "extDesc": {
+    "message": "Zeigt Termine mit ungewissem Beginn oder Ende in Google Kalender verblassend an."
+  },
+  "actionTitle": {
+    "message": "Fuzzy Times – Einstellungen"
+  }
+}

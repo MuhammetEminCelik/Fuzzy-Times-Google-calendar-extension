@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Fuzzy Times: Approximate Event Times"
+  },
+  "extDesc": {
+    "message": "Shows events with an uncertain start or end time as fading blocks in Google Calendar."
+  },
+  "actionTitle": {
+    "message": "Fuzzy Times settings"
+  }
+}
