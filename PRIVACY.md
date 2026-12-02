@@ -40,4 +40,4 @@ None of these delete or change your Google Calendar events. The `~` in titles an
 
 ## Contact
 
-Questions or problems: open an issue on the project's GitHub page.
+Questions or problems: open an issue on the project's GitHub page: https://github.com/MuhammetEminCelik/Fuzzy-Times-Google-calendar-extension/issues

@@ -93,7 +93,7 @@ Eklenti Google Takvim sayfasını okur ve Google bu sayfayı istediği zaman de�
 - Art arda hata alırsa o sayfada **kendini durdurur** ve görünümü eski haline getirir.
 - Etkinlikleri artık okuyamıyorsa araç çubuğundaki simgede **!** çıkar, ayarlar sayfası ne olduğunu anlatır. `~` işaretlerin başlıklarda durduğu için bilgi kaybolmaz.
 
-**!** görürsen lütfen GitHub'da bir "issue" aç.
+**!** görürsen lütfen [GitHub'da bir "issue" aç](https://github.com/MuhammetEminCelik/Fuzzy-Times-Google-calendar-extension/issues).
 
 ## Bilinen sınırlar
 

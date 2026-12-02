@@ -91,7 +91,7 @@ The extension reads Google Calendar's page, and Google can change that page at a
 - If it hits repeated errors it **pauses itself** on that page and restores the normal look.
 - If events can no longer be read, the toolbar icon shows **!** and the settings page explains what happened. Your `~` markers stay in your titles, so nothing is lost.
 
-If you see the **!**, please open an issue on GitHub.
+If you see the **!**, please [open an issue on GitHub](https://github.com/MuhammetEminCelik/Fuzzy-Times-Google-calendar-extension/issues).
 
 ## Known limitations
 
