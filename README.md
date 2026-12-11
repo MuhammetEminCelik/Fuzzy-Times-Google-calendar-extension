@@ -14,7 +14,13 @@ A Chrome extension for **Google Calendar on the web** that shows events whose st
 
 ## Install
 
-### From GitHub
+### From the Chrome Web Store (recommended)
+
+Install **[Fuzzy Times from the Chrome Web Store](https://chromewebstore.google.com/detail/fuzzy-times-approximate-e/ehnmfeagibegjdeonpflahggiloacpbm)**, then reload your Google Calendar tab. This version updates by itself.
+
+> **Moving from a GitHub install?** The store version is a separate extension for Chrome, so it doesn't see the old one's data. In the old copy go to **Settings → Data → Export saved event settings**, remove it in `chrome://extensions`, install from the store, then use **Import** in its settings.
+
+### From GitHub (manual)
 
 1. Open the **Releases** page of this repository (right side of the main page) and download the `.zip` of the latest version. (The green **Code → Download ZIP** button gives you the unreleased development version instead.)
 2. Unzip it somewhere you won't delete (e.g. `Documents\fuzzy-times`).
@@ -25,9 +31,9 @@ A Chrome extension for **Google Calendar on the web** that shows events whose st
 
 > Chrome reads the extension from that folder every time it starts, so don't move or delete it.
 
-### Updating
+### Updating a GitHub install
 
-Extensions installed this way don't update by themselves. To hear about new versions, click **Watch → Custom → Releases** at the top of this repository. To update:
+The Chrome Web Store version updates automatically. Extensions installed from GitHub don't update by themselves. To hear about new versions, click **Watch → Custom → Releases** at the top of this repository. To update:
 
 1. Download the new release `.zip` and unzip it.
 2. Copy its contents **into your existing folder**, replacing the old files. Keep the same folder.

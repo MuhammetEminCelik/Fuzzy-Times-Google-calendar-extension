@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "Fuzzy Times",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "105",
   "description": "__MSG_extDesc__",
   "homepage_url": "https://github.com/MuhammetEminCelik/Fuzzy-Times-Google-calendar-extension",

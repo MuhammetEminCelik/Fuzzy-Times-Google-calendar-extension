@@ -112,15 +112,26 @@
   }
 
   // Protection layer: explains the "!" on the toolbar icon
+  // GitHub issues page (from homepage_url in the manifest); empty outside the extension
+  function issuesUrl() {
+    const home = typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getManifest ? chrome.runtime.getManifest().homepage_url : '';
+    return home ? home.replace(/\/$/, '') + '/issues' : '';
+  }
+
   function renderHealth() {
+    // "Report a problem" at the bottom of the page is always there, not only next to a warning
+    const issues = issuesUrl();
+    const report = $('reportLink');
+    report.hidden = !issues;
+    if (issues) report.href = issues;
+
     const bad = health && (health.status === 'degraded' || health.status === 'stopped');
     $('health').hidden = !bad;
     if (!bad) return;
     $('healthText').textContent = t(health.status === 'stopped' ? 'healthStopped' : 'healthDegraded');
-    const home = typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getManifest ? chrome.runtime.getManifest().homepage_url : '';
     const link = $('healthLink');
-    link.hidden = !home;
-    if (home) link.href = home.replace(/\/$/, '') + '/issues';
+    link.hidden = !issues;
+    if (issues) link.href = issues;
   }
 
   function toast(msg) {

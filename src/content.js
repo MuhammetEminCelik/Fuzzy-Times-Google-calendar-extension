@@ -696,11 +696,24 @@
     report('stopped', why);
   }
 
+  // Is there an element with an event id that should have been an event block?
+  // The full edit page has no blocks at all, and menus/dialogs there (and elsewhere) also carry
+  // data-eventid: those must not count as "the structure changed".
+  var NOT_BLOCK = '[role="menu"],[role="menuitem"],[role="listbox"],[role="dialog"],[role="alertdialog"],[data-menu-uid]';
+  function strayEventIds() {
+    if (/\/r\/eventedit(\/|$|\?)/.test(location.pathname)) return false;
+    var els = document.querySelectorAll('[data-eventid]');
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].closest(NOT_BLOCK)) return true;
+    }
+    return false;
+  }
+
   // Called after each scan with what could and could not be read.
   function checkHealth(chips, needed, failed) {
     if (!chips) {
       // Event ids are still on the page but our block selector finds nothing: the structure changed.
-      if (document.querySelector('[data-eventid]')) { health.badScans++; if (health.badScans >= 3) report('degraded', 'structure'); }
+      if (strayEventIds()) { health.badScans++; if (health.badScans >= 3) report('degraded', 'structure'); }
       return;
     }
     if (needed >= 2 && failed / needed >= 0.5) {
@@ -883,7 +896,7 @@
     });
   }
 
-  root.TFContent = { scan: scan, analyse: analyse, chipKey: chipKey, positionRange: positionRange, segmentOf: segmentOf, columnPpm: columnPpm, health: health };
+  root.TFContent = { scan: scan, analyse: analyse, chipKey: chipKey, positionRange: positionRange, segmentOf: segmentOf, columnPpm: columnPpm, health: health, strayEventIds: strayEventIds };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

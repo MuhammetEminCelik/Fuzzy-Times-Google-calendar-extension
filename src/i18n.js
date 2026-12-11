@@ -75,7 +75,8 @@
       healthTitle: 'Google Calendar may have changed',
       healthDegraded: 'On the last visit Fuzzy Times couldn\'t read some events. Your ~ markers are safe; the extension needs an update.',
       healthStopped: 'Fuzzy Times hit repeated errors and paused itself on that page so it wouldn\'t get in your way. Reload the Calendar tab to try again.',
-      healthReport: 'Report the problem'
+      healthReport: 'Report the problem',
+      reportLink: 'Report a problem or send feedback'
     },
 
     tr: {
@@ -135,7 +136,8 @@
       healthTitle: 'Google Takvim değişmiş olabilir',
       healthDegraded: 'Fuzzy Times son ziyarette bazı etkinlikleri okuyamadı. Başlıklardaki ~ işaretlerin yerinde; eklentinin güncellenmesi gerekiyor.',
       healthStopped: 'Fuzzy Times art arda hata aldı ve işini zorlaştırmamak için o sayfada kendini durdurdu. Tekrar denemek için Takvim sekmesini yenile.',
-      healthReport: 'Sorunu bildir'
+      healthReport: 'Sorunu bildir',
+      reportLink: 'Sorun bildir ya da öneri gönder'
     },
 
     de: {
@@ -195,7 +197,8 @@
       healthTitle: 'Google Kalender hat sich möglicherweise geändert',
       healthDegraded: 'Fuzzy Times konnte beim letzten Besuch einige Termine nicht lesen. Deine ~-Markierungen sind sicher; die Erweiterung braucht ein Update.',
       healthStopped: 'Fuzzy Times hatte wiederholt Fehler und hat sich auf dieser Seite angehalten, um nicht zu stören. Lade den Kalender-Tab neu, um es erneut zu versuchen.',
-      healthReport: 'Problem melden'
+      healthReport: 'Problem melden',
+      reportLink: 'Problem melden oder Feedback geben'
     },
 
     fr: {
@@ -255,7 +258,8 @@
       healthTitle: 'Google Agenda a peut-être changé',
       healthDegraded: 'Lors de la dernière visite, Fuzzy Times n\'a pas pu lire certains événements. Vos marqueurs ~ sont intacts ; l\'extension doit être mise à jour.',
       healthStopped: 'Fuzzy Times a rencontré des erreurs répétées et s\'est mis en pause sur cette page pour ne pas vous gêner. Rechargez l\'onglet de l\'agenda pour réessayer.',
-      healthReport: 'Signaler le problème'
+      healthReport: 'Signaler le problème',
+      reportLink: 'Signaler un problème ou donner votre avis'
     },
 
     es: {
@@ -315,7 +319,8 @@
       healthTitle: 'Puede que Google Calendar haya cambiado',
       healthDegraded: 'En la última visita, Fuzzy Times no pudo leer algunos eventos. Tus marcas ~ están a salvo; la extensión necesita una actualización.',
       healthStopped: 'Fuzzy Times tuvo errores repetidos y se pausó en esa página para no molestar. Recarga la pestaña del calendario para volver a intentarlo.',
-      healthReport: 'Informar del problema'
+      healthReport: 'Informar del problema',
+      reportLink: 'Informar de un problema o enviar comentarios'
     },
 
     pt: {
@@ -375,7 +380,8 @@
       healthTitle: 'O Google Agenda pode ter mudado',
       healthDegraded: 'Na última visita, o Fuzzy Times não conseguiu ler alguns eventos. Seus marcadores ~ estão seguros; a extensão precisa de uma atualização.',
       healthStopped: 'O Fuzzy Times teve erros repetidos e se pausou naquela página para não atrapalhar. Recarregue a aba da agenda para tentar de novo.',
-      healthReport: 'Relatar o problema'
+      healthReport: 'Relatar o problema',
+      reportLink: 'Relatar um problema ou enviar sugestões'
     },
 
     ja: {
@@ -435,7 +441,8 @@
       healthTitle: 'Google カレンダーが変更された可能性があります',
       healthDegraded: '前回の表示で、Fuzzy Times は一部の予定を読み取れませんでした。~ のマークはそのまま残っています。拡張機能の更新が必要です。',
       healthStopped: 'Fuzzy Times でエラーが続いたため、邪魔にならないようそのページで一時停止しました。カレンダーのタブを再読み込みすると再試行します。',
-      healthReport: '問題を報告'
+      healthReport: '問題を報告',
+      reportLink: '問題の報告・ご意見'
     },
 
     az: {
@@ -495,7 +502,8 @@
       healthTitle: 'Google Təqvim dəyişmiş ola bilər',
       healthDegraded: 'Fuzzy Times son dəfə bəzi tədbirləri oxuya bilmədi. Başlıqlardakı ~ işarələrin yerindədir; genişləndirmənin yenilənməsi lazımdır.',
       healthStopped: 'Fuzzy Times ardıcıl xəta aldı və sənə mane olmamaq üçün həmin səhifədə özünü dayandırdı. Yenidən cəhd etmək üçün Təqvim vərəqini yenilə.',
-      healthReport: 'Problemi bildir'
+      healthReport: 'Problemi bildir',
+      reportLink: 'Problem bildir və ya təklif göndər'
     }
   };
 

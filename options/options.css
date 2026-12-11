@@ -253,4 +253,6 @@ button.ghost { border-color: transparent; }
 .banner h2 { color: #f29900; }
 .banner p { margin: 6px 0; }
 .banner a { color: var(--accent); }
+.help { text-align: center; margin: 16px 0 0; }
+.help a { color: var(--accent); }
 .field select#lang { max-width: 280px; }

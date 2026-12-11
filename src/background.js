@@ -17,3 +17,9 @@ chrome.storage.local.get('tf_health', function (r) { showHealth(r && r.tf_health
 chrome.storage.onChanged.addListener(function (changes, area) {
   if (area === 'local' && changes.tf_health) showHealth(changes.tf_health.newValue);
 });
+
+// A health report belongs to the version that wrote it: after an update the new code checks the
+// page again, so an old warning (maybe already fixed) must not stay on the icon.
+chrome.runtime.onInstalled.addListener(function (d) {
+  if (d.reason === 'update') chrome.storage.local.remove('tf_health');
+});

@@ -16,7 +16,13 @@
 
 ## Kurulum
 
-### GitHub'dan
+### Chrome Web Mağazası'ndan (önerilen)
+
+**[Fuzzy Times'ı Chrome Web Mağazası'ndan](https://chromewebstore.google.com/detail/fuzzy-times-approximate-e/ehnmfeagibegjdeonpflahggiloacpbm)** kur, sonra Google Takvim sekmesini yenile. Bu sürüm kendiliğinden güncellenir.
+
+> **GitHub kurulumundan mı geçiyorsun?** Mağaza sürümü Chrome için ayrı bir eklentidir, eskisinin verilerini görmez. Eski kopyada **Ayarlar → Veriler → Kayıtlı etkinlik ayarlarını dışa aktar**'ı kullan, onu `chrome://extensions`'tan kaldır, mağazadan kur, sonra yenisinin ayarlarında **İçe aktar**'ı kullan.
+
+### GitHub'dan (elle)
 
 1. Bu deponun **Releases** sayfasını aç (ana sayfanın sağ tarafında) ve en son sürümün `.zip` dosyasını indir. (Yeşil **Code → Download ZIP** düğmesi ise henüz yayınlanmamış geliştirme sürümünü indirir.)
 2. Silmeyeceğin bir yere çıkar (ör. `Belgeler\fuzzy-times`).
@@ -27,9 +33,9 @@
 
 > Chrome eklentiyi her açılışta bu klasörden okur; klasörü taşıma ya da silme.
 
-### Güncelleme
+### GitHub kurulumunu güncelleme
 
-Bu yolla kurulan eklentiler kendiliğinden güncellenmez. Yeni sürümlerden haberdar olmak için deponun üstündeki **Watch → Custom → Releases**'i seç. Güncellemek için:
+Chrome Web Mağazası sürümü kendiliğinden güncellenir. GitHub'dan kurulan eklentiler kendiliğinden güncellenmez. Yeni sürümlerden haberdar olmak için deponun üstündeki **Watch → Custom → Releases**'i seç. Güncellemek için:
 
 1. Yeni sürümün `.zip` dosyasını indir ve çıkar.
 2. İçindekileri **mevcut klasörünün içine** kopyala, eski dosyaların üzerine yazılsın. Klasör aynı kalsın.
